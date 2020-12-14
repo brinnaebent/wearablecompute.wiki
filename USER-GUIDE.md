@@ -20,6 +20,8 @@ $ git clone
 ```
 
 ### Metrics computed:
+We have developed 50+ data- and domain-driven engineered features that are currently in use in digital biomarker discovery projects. Metrics currently available in wearablecompute are listed below:
+
 * Mean Heart Rate Variability
 * Median Heart Rate Variability
 * Maximum Heart Rate Variability
