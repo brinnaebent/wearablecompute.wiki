@@ -1,6 +1,23 @@
-USER GUIDE for the Python Package wearablecompute.
+# USER GUIDE for the Python Package wearablecompute.
 
-wearablecompute is a package for Feature Engineering of Wearable Sensors.
+## wearablecompute is a package for Feature Engineering of Wearable Sensors.
+
+### Installation
+
+wearablevar requires the pandas, numpy, and datetime packages.
+
+Recommended: Install via pip:
+
+```sh
+$ pip install wearablecompute
+```
+
+Install via git:
+
+```sh
+$ pip install git+git://github.com/brinnaebent/wearablecompute.git
+$ git clone
+```
 
 ### Metrics computed:
 * Mean Heart Rate Variability
@@ -53,6 +70,7 @@ wearablecompute is a package for Feature Engineering of Wearable Sensors.
 
 ### Functions:
 ##### e4import()
+```sh
 Brings in an empatica compiled file **this is not raw empatica data**
          Args:
              filepath (String): path to file
@@ -62,8 +80,10 @@ Brings in an empatica compiled file **this is not raw empatica data**
              window (String): default '5min'; this is the window your data will be resampled on.
          Returns:
              (pd.DataFrame): dataframe of data with Time, Mean, Std columns
+```
 
 ###### HRV()
+```sh
 Computes Heart Rate Variability metrics
         Args:
             time (pandas.DataFrame column or pandas series): time column
@@ -74,8 +94,10 @@ Computes Heart Rate Variability metrics
             minHRV (FloatType): minimum HRV
             meanHRV (FloatType): mean HRV
             medianHRV(FloatType): median HRV
+```
 
 ##### SDNN
+```sh
 Computes Heart Rate Variability metric SDNN
         Args:
             time (pandas.DataFrame column or pandas series): time column
@@ -83,8 +105,10 @@ Computes Heart Rate Variability metric SDNN
             ibimultiplier (IntegerType): defualt = 1000; transforms IBI to milliseconds. If data is already in ms, set as 1
         Returns:
             SDNN (FloatType): standard deviation of NN intervals 
+```
 
 ##### RMSSD
+```sh
 Computes Heart Rate Variability metric RMSSD
         Args:
             time (pandas.DataFrame column or pandas series): time column
@@ -92,8 +116,10 @@ Computes Heart Rate Variability metric RMSSD
             ibimultiplier (IntegerType): defualt = 1000; transforms IBI to milliseconds. If data is already in ms, set as 1
         Returns:
             RMSSD (FloatType): root mean square of successive differences
+```
 
 ##### NNx
+```sh
 Computes Heart Rate Variability metrics NNx and pNNx
         Args:
             time (pandas.DataFrame column or pandas series): time column
@@ -103,8 +129,10 @@ Computes Heart Rate Variability metrics NNx and pNNx
         Returns:
             NNx (FloatType): the number of times successive heartbeat intervals exceed x ms
             pNNx (FloatType): the proportion of NNx divided by the total number of NN (R-R) intervals. 
+```
 
 ##### FrequencyHRV()
+```sh
 Computes Heart Rate Variability frequency domain metrics
         Args:
             IBI (pandas.DataFrame column or pandas series): column with inter beat intervals
@@ -122,8 +150,10 @@ Computes Heart Rate Variability frequency domain metrics
                 Peak HF (FloatType): Peak of the High Frequency (HF): 0.15-0.4Hz band
                 FractionLF (FloatType): Fraction that is low frequency
                 FractionHF (FloatType): Fraction that is high frequency
+```
 
 ##### PeaksEDA()
+```sh
 Calculates peaks in the EDA signal
         Args:
             eda (pandas.DataFrame column or pandas series): eda column
@@ -131,8 +161,9 @@ Calculates peaks in the EDA signal
         Returns:
             countpeaks (IntegerType): the number of peaks total 
             peakdf (pandas.DataFrame): a pandas dataframe with time and peaks to easily integrate with your data workflow
-
+```
 ##### exercisepts()
+```sh
 Calculates activity bouts using accelerometry and heart rate
         Args:
             acc (pandas.DataFrame column or pandas series): accelerometry column
@@ -141,22 +172,25 @@ Calculates activity bouts using accelerometry and heart rate
         Returns:
             countbouts (IntegerType): the number of acitvity bouts total
             returndf (pandas.DataFrame): a pandas dataframe with time and activity bouts (designated as a '1') to easily integrate with your data workflow
-
+```
 ##### interdaycv()
+```sh
 Computes the interday coefficient of variation on pandas dataframe Sensor column
         Args:
             column (pandas.DataFrame column or pandas series): column that you want to calculate over
         Returns:
             cvx (IntegerType): interday coefficient of variation 
-
+```
 ##### interdaysd()
+```sh
 Computes the interday standard deviation of pandas dataframe Sensor column
         Args:
             column (pandas.DataFrame column or pandas series): column that you want to calculate over
         Returns:
             interdaysd (IntegerType): interday standard deviation 
-
+```
 ##### intradaycv()
+```sh
 Computes the intradaycv, returns the mean, median, and sd of intraday cv Sensor column in pandas dataframe
         Args:
              column (pandas.DataFrame column or pandas series): column that you want to calculate over
@@ -168,8 +202,10 @@ Computes the intradaycv, returns the mean, median, and sd of intraday cv Sensor 
             intradaycv_sd (IntegerType): SD of intraday coefficient of variation 
         Requires:
             interdaycv() function
+```
 
 ##### intradaysd()
+```sh
 Computes the intradaysd, returns the mean, median, and sd of intraday sd Sensor column in pandas dataframe
         Args:
              column (pandas.DataFrame column or pandas series): column that you want to calculate over
@@ -179,8 +215,10 @@ Computes the intradaysd, returns the mean, median, and sd of intraday sd Sensor 
             intradaysd_mean (IntegerType): Mean, Median, and SD of intraday standard deviation 
             intradaysd_median (IntegerType): Median of intraday standard deviation 
             intradaysd_sd (IntegerType): SD of intraday standard deviation 
+```
 
 ##### intradaymean()
+```sh
 Computes the intradaymean, returns the mean, median, and sd of the intraday mean of the Sensor data
         Args:
              column (pandas.DataFrame column or pandas series): column that you want to calculate over
@@ -190,8 +228,9 @@ Computes the intradaymean, returns the mean, median, and sd of the intraday mean
             intradaymean_mean (IntegerType): Mean, Median, and SD of intraday standard deviation 
             intradaymean_median (IntegerType): Median of intraday standard deviation 
             intradaymean_sd (IntegerType): SD of intraday standard deviation 
-
+```
 ##### dailymean()
+```sh
 Computes the mean of each day
         Args:
              column (pandas.DataFrame column or pandas series): column that you want to calculate over
@@ -199,8 +238,9 @@ Computes the mean of each day
              timeformat (String): default = '%Y-%m-%d %H:%M:%S.%f'; format of timestamp in time column
         Returns:
             pandas.DataFrame with days and means as columns
-
+```
 ##### dailysummary()
+```sh
 Computes the summary of each day (mean, median, std, max, min, Q1G, Q3G)
         Args:
              column (pandas.DataFrame column or pandas series): column that you want to calculate over
@@ -208,8 +248,9 @@ Computes the summary of each day (mean, median, std, max, min, Q1G, Q3G)
              timeformat (String): default = '%Y-%m-%d %H:%M:%S.%f'; format of timestamp in time column
         Returns:
             pandas.DataFrame with days and summary metrics as columns
-
+```
 ##### interdaysummary()
+```sh
 Computes interday mean, median, minimum and maximum, and first and third quartile over a column
         Args:
              column (pandas.DataFrame column or pandas series): column that you want to calculate over
@@ -226,8 +267,9 @@ Computes interday mean, median, minimum and maximum, and first and third quartil
             interdaymax (FloatType): maximum 
             interdayQ1 (FloatType): first quartile 
             interdayQ3 (FloatType): third quartile 
-
+```
 ##### TIR()
+```sh
 Computes time in the range of (default=1 sd from the mean)column in pandas dataframe
         Args:
              df (pandas.DataFrame):
@@ -236,8 +278,9 @@ Computes time in the range of (default=1 sd from the mean)column in pandas dataf
              sr (IntegerType): sampling rate of sensor
         Returns:
             TIR (IntegerType): Time in Range set by sd, *Note time is relative to your SR
-
+```
 ##### TOR()
+```sh
 Computes time outside the range of (default=1 sd from the mean) column in pandas dataframe
         Args:
              df (pandas.DataFrame):
@@ -246,8 +289,9 @@ Computes time outside the range of (default=1 sd from the mean) column in pandas
              sr (IntegerType): sampling rate of sensor
         Returns:
             TOR (IntegerType): Time outside of range set by sd, *Note time is relative to your SR
-
+```
 ##### POR()
+```sh
 Computes percent time outside the range of (default=1 sd from the mean) column in pandas dataframe
         Args:
              df (pandas.DataFrame):
@@ -256,8 +300,9 @@ Computes percent time outside the range of (default=1 sd from the mean) column i
              sr (IntegerType): 
         Returns:
             POR (IntegerType): percent of time spent outside range set by sd
-
+```
 ##### MASE()
+```sh
 Computes the mean amplitude of sensor excursions (default = 1 sd from the mean)
         Args:
              df (pandas.DataFrame):
@@ -265,8 +310,9 @@ Computes the mean amplitude of sensor excursions (default = 1 sd from the mean)
              sd (IntegerType): standard deviation from mean to set as a sensor excursion (default = 1 SD)
         Returns:
            MASE (IntegerType): Mean Amplitude of sensor excursions
-
+```
 ##### crhythm()
+```sh
 Computes 'minutes from midnight' and 'hours from midnight'- these features will allow you to account for circaidan rhythm effects
         Args:
              time (pandas.DataFrame): time column
@@ -274,3 +320,4 @@ Computes 'minutes from midnight' and 'hours from midnight'- these features will 
         Returns:
             hourfrommid (ListType): Hours from midnight, the same length as your time column
             minfrommid (ListType): Minutes from midnight, the same length as your time column
+```
