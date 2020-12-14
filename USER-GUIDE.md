@@ -69,6 +69,8 @@ $ git clone
 * Minutes from Midnight (ciracadian rhythm feature)
 
 ### Functions:
+The functions listed below calculate the metrics listed above. Please see description, arguments, and returns for each function. If you have questions not answered below, please create an Issue and describe your question.
+
 ##### e4import()
 ```sh
 Brings in an empatica compiled file **this is not raw empatica data**
