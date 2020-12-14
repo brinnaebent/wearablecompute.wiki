@@ -54,14 +54,14 @@ wearablecompute is a package for Feature Engineering of Wearable Sensors.
 ### Functions:
 ##### e4import()
 Brings in an empatica compiled file **this is not raw empatica data**
-        Args:
-            filepath (String): path to file
-            sensortype (Sting): Options: 'EDA', 'HR', 'ACC', 'TEMP', 'BVP'
-            Starttime (String): (optional, default arg = 'NaN') format '%Y-%m-%d %H:%M:%S.%f', if you want to only look at data after a specific time
-            Endtime (String): (optional, default arg = 'NaN') format '%Y-%m-%d %H:%M:%S.%f', if you want to only look at data before a specific time
-            window (String): default '5min'; this is the window your data will be resampled on.
-        Returns:
-            (pd.DataFrame): dataframe of data with Time, Mean, Std columns
+         Args:
+             filepath (String): path to file
+             sensortype (Sting): Options: 'EDA', 'HR', 'ACC', 'TEMP', 'BVP'
+             Starttime (String): (optional, default arg = 'NaN') format '%Y-%m-%d %H:%M:%S.%f', if you want to only look at data after a specific time
+             Endtime (String): (optional, default arg = 'NaN') format '%Y-%m-%d %H:%M:%S.%f', if you want to only look at data before a specific time
+             window (String): default '5min'; this is the window your data will be resampled on.
+         Returns:
+             (pd.DataFrame): dataframe of data with Time, Mean, Std columns
 
 ###### HRV()
 Computes Heart Rate Variability metrics
